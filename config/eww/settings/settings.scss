@@ -1,0 +1,166 @@
+.container-settings {
+    background-color: $color1;
+    border-radius: 3px;
+    min-height: 15rem;
+
+    .close-btn {
+        padding-top: 5px;
+    }
+
+    .top-buttons {
+        min-height: 10rem;
+        border-radius: 20px 20px 0 0;
+
+        .top {
+            padding: 1.15rem;
+
+            .wifi {
+                background-color: $color4;
+                border-radius: 5px;
+                color: $color7;
+
+                .wifi-button{
+                    padding-right: 5px;
+                    border-radius: 5px 0 0 5px;
+                    border: 0.5px solid $color1;
+                }
+
+                .wifi-opt {
+                    border-radius: 0 5px 5px 0;
+                    border: 0.5px solid $color1;
+                }
+                
+                .wifi-button:hover,
+                .wifi-opt:hover {
+                    background-color: $color3;
+                }
+
+                .wifi-button:active,
+                .wifi-opt:active {
+                    background-color: $color2;
+                }
+            }
+
+            .bluetooth {
+                background-color: $color4;
+                border-radius: 5px;
+                
+                .bluetooth-button {
+                    border-radius: 5px 0 0 5px;
+                    border: 0.5px solid $color1;
+                }
+
+                .bluetooth-opt {
+                    border-radius: 0 5px 5px 0;
+                    border: 0.5px solid $color1;
+                }
+
+                .bluetooth-button:hover,
+                .bluetooth-opt:hover {
+                    background-color: $color3;
+                }
+
+                .bluetooth-button:active,
+                .bluetooth-opt:active {
+                    background-color: $color2;
+                }
+            }
+
+
+        }
+        
+        .bottom {
+            padding: 1.15rem;
+
+            .power-save {
+                background-color: $color4;
+                border-radius: 5px;
+
+                .power-button {
+                    color: $color7;
+                    border-radius: 5px;
+                }
+
+                .power-button:hover {
+                    background-color: $color3;
+                }
+
+                .power-button:active {
+                    background-color: $color2;
+                }
+            }
+
+            .airplane-mode {
+                background-color: $color4;
+                border-radius: 5px;
+
+                .airplane-button {
+                    color: $color7;
+                    border-radius: 5px;
+                }
+
+                .airplane-button:hover{
+                    background-color: $color3;
+                }
+
+                .airplane-button:active {
+                    background-color: $color2;
+                }
+            }
+        }
+    }
+
+    .divisor {
+        color: $color3;
+    }
+
+    .bottom-sliders {
+        min-height: 5rem;
+
+        .volum-slider-contentor, .brightness-slider-contentor{
+            padding: 1.15rem;
+        }
+    }
+}
+
+.btn-left {
+    color: $color7;
+    min-width: 30px;
+    border-radius: 5px;
+}
+
+.volum-slider-contentor .btn-left:hover {
+    background-color: $color3;
+}
+
+.volum-slider-contentor .btn-left:active {
+    background-color: $color2;
+}
+
+.slider-v, .slider-b {
+    min-width: 140px;
+}
+
+scale {
+    trough {
+        min-height: 5px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+
+        highlight {
+            background-color: $color4;
+            border-radius: 15px;
+        }
+    }
+
+    slider {
+        min-width: 10px;
+        min-height: 10px;
+        background-color: $color7;
+        border-radius: 50%;
+    }
+
+    slider:active {
+        background-color: $color2;
+    }
+}

@@ -1,0 +1,115 @@
+@import "../../.cache/wal/colors-waybar.css";
+
+* {
+    /* `otf-font-awesome` is required to be installed for icons */
+    font-family: JetBrainsMono Nerd Font;
+    font-size: 13px;
+}
+
+window#waybar {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.modules-left {
+    background-color: @color1;
+    border-radius: 3px;
+}
+
+#custom-shutdown {
+    color: @color7;
+    border-radius: 3px;
+    padding: 0 0.5rem 0 0.5rem;
+}
+
+#custom-shutdown:hover {
+    background-color: @color3;
+}
+
+#workspaces{ /*Don't eliminate*/
+    border-radius: 20px;
+    padding-right: 0.8rem;
+}
+
+#workspaces button {
+    color: @color7;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#workspaces button:hover {
+    background: @color1;
+    color: @color7;
+    border: 0px solid @color1;
+}
+
+#workspaces button.active {
+    color: @color7;
+}
+
+.modules-right {
+    background-color: @color1;
+    border-radius: 3px;
+}
+
+#pulseaudio {
+    color: @color7;
+    border-radius: 3px;
+    padding: 0 0.5rem 0 0.5rem;
+}
+
+#pulseaudio:hover {
+    background-color: @color3;
+}
+
+#power-profiles-daemon {
+    padding: 0 0.5rem 0 0.5rem;
+    color: @color7;
+    border-radius: 3px;
+}
+
+#power-profiles-daemon:hover {
+    background-color: @color3;
+}
+
+#network {
+    color: @color7;
+    padding: 0 0.5rem 0 0.5rem;
+    border-radius: 3px;
+}
+
+#network:hover{
+    background-color: @color3;
+}
+
+#battery {
+    color: @color7;
+    padding: 0 0.5rem 0 0.5rem;
+    border-radius: 3px;
+}
+
+#battery:hover {
+    background-color: @color3;
+}
+
+#clock {
+    border-radius: 3px;
+    color: @color7;
+    padding: 0 0.5rem 0 0.5rem;
+}
+
+#clock:hover {
+    background-color: @color3;
+}
+
+#custom-media {
+    color: @color7;
+    transition: opacity 0.3s ease;
+    background-color: @color1;
+    border-radius: 3px;
+    padding: 0 1rem 0 1rem;
+    min-width: 15rem;
+}
+
+#pulseaudio:active {
+    background-color: @color2;
+}

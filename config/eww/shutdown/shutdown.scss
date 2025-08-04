@@ -1,0 +1,26 @@
+.shutdown-container {
+    min-height: 100px;
+    min-width: 300px;
+
+    .btn-container {
+        background-color: $color1;
+        min-width: 200px;
+        min-height: 50px;
+        border-radius: 3px;
+        padding: 10px;
+
+        .btn {
+            background-color: $color4;
+            margin: 10px;
+            border-radius: 7px;
+        }
+
+        .btn:hover {
+            background-color: $color3;
+        }
+
+        .btn:active {
+            background-color: $color2;
+        }
+    }
+}

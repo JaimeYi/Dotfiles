@@ -1,0 +1,85 @@
+.player-container {
+    background-color: $color1;
+    min-width: 250px;
+    min-height: 380px;
+    border-radius: 5px;
+
+    .cover {
+        min-width: 100px;
+        min-height: 100px;
+        color: white;
+        padding: 0 10px 10px 10px;
+
+        .img {
+            min-width: 230px;
+            min-height: 230px;
+            border-radius: 3px;
+            background-size: cover;
+            background-position: center;
+        }
+    }
+
+    .progress-bar {
+        min-width: 230px;
+        min-height: 30px;
+
+        .bar {
+            padding: 0 10px;
+        }
+
+        .bar scale trough highlight {
+            all: unset;
+            background-color: $color4;
+            border-radius: 2rem;
+        }
+
+        .bar scale trough {
+            all: unset;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            min-height: 0.35rem;
+            margin: 0rem 0.2rem 0.2rem 0rem;
+        }
+
+        .position {
+            padding: 0 10px;
+            font-size: 10px;
+        }
+    }
+
+    .title-artist {
+        color: $color7;
+        min-height: 20px;
+
+        .title {
+            font-size: 12px;
+        }
+
+        .artist {
+            font-size: 10px;
+        }
+    }
+
+    .ctrl-btn {
+        padding: 10px;
+        font-size: 20px;
+    }
+
+    .btn:hover {
+        background-color: $color3;
+        border-radius: 5px;
+    }
+
+    .btn:active {
+        background-color: $color2;
+    }
+
+    .btn-active {
+        background-color: $color4;
+        border-radius: 5px;
+    }
+
+    .btn-active:hover {
+        background-color: $color3;
+    }
+}

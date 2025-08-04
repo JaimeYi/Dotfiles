@@ -1,0 +1,27 @@
+(defwidget shut []
+    (box :class "shutdown-container"
+         :orientation "v"
+         (box :class "btn-container"
+              (button :class "btn"
+                      :onclick {"systemctl poweroff"}
+                      "")
+              (button :class "btn"
+                      :onclick {"systemctl suspend"}
+                      "")
+              (button :class "btn"
+                      :onclick {"systemctl reboot"}
+                      "")
+              (button :class "btn"
+                      "󰌾"))))
+
+(defwindow shutdown
+    :monitor "eDP-1"
+    :geometry 
+    (geometry
+        :anchor "top left"
+        :x "0.4%"
+        :y "0.5%"
+        :width "300px"
+        :height "100px")
+(shut)
+)

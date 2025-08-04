@@ -1,0 +1,3 @@
+(include "settings/settings.yuck")
+(include "spotify/spotify.yuck")
+(include "shutdown/shutdown.yuck")

@@ -1,0 +1,84 @@
+;; Vars ;;
+(defpoll music-player     :interval "1s" "MediaControl --player")
+(defpoll music-art        :interval "1s" "MediaControl --cover")
+(defpoll music-title      :interval "1s" "MediaControl --title")
+(defpoll music-artist     :interval "1s" "MediaControl --artist")
+(defpoll music-status     :interval "1s" "MediaControl --status")
+(defpoll music-position   :interval "1s" "MediaControl --position")
+(defpoll music-positions  :interval "1s" "MediaControl --positions")
+(defpoll music-length     :interval "1s" "MediaControl --length")
+(defpoll music-lengths    :interval "1s" "MediaControl --lengths")
+(defpoll shuffle          :interval "1s" "MediaControl --shuffle")
+(defpoll loop             :interval "1s" "MediaControl --loop")
+
+(defwidget player []
+    (box :class "player-container"
+         :orientation "v"
+         :space-evenly false
+         (box :class "exit"
+              :orientation "h"
+              :halign "end"
+              :space-evenly true
+              :style "padding: 5px 5px;"
+              :onclick "eww close spotify"
+              (button :onclick "eww close spotify"
+                      " "))
+        (box :class "cover"
+            (box :class "img"
+                 :style "background-image: url('${music-art}')"))
+        (box :class "progress-bar"
+             :space-evenly false
+             :orientation "v"
+             (box :class "bar"
+                  (eventbox
+                        :cursor "pointer"
+                        (scale
+                            :onchange {music-player == "MPD" ? "mpc seek {}" : "playerctl -p ${music-player} position {}"}
+                            :min 0
+                            :max {music-lengths ?: "100"}
+                            :value {music-positions ?: "0"})))
+             (box :class "position"
+                  :space-evenly true
+                  (box :class "player-time"
+                       :orientation "h"
+                       :halign "start"
+                       {music-position ?: "0:00"})
+                  (box :class "player-time"
+                       :orientation "h"
+                       :halign "end"
+                       {music-length ?: "0:00"})))
+        (box :class "title-artist"
+             :orientation "v"
+            (box :class "artist"
+                 music-artist)
+            (box :class "title"
+                 music-title))
+        (box :class "ctrl-btn"
+             :orientation "h"
+             (button :class {shuffle == "On"? "btn-active":"btn"}
+                     :onclick {"playerctl -p spotify shuffle 'Toggle'"}
+                     "")
+             (button :class "btn"
+                     :onclick {"playerctl -p spotify previous"}
+                     "󰒫")
+             (button :class "btn"
+                     :onclick {"playerctl -p spotify play-pause"}
+                     {music-status == "Paused"? "":""})
+             (button :class "btn"
+                     :onclick {"playerctl -p spotify next"}
+                     "󰒬")
+             (button :class {loop == "None"? "btn":"btn-active"}
+                     :onclick {loop == "None"? "playerctl loop 'Playlist'": (loop == "Playlist"? "playerctl loop 'Track'": (loop == "Track"? "playerctl loop 'None'":""))}
+                     {loop == "None"? "": (loop == "Playlist"? "󰲸": (loop == "Track"? "":""))}))))
+
+(defwindow spotify
+    :monitor "eDP-1"
+    :geometry
+    (geometry :x "0%"
+              :y "1.5%"
+              :anchor "top center"
+              :height "390px"
+    )
+    :wm-ignore false
+    (player)    
+)

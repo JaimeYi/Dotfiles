@@ -1,0 +1,113 @@
+(defpoll powerplan        :interval "1s" "getPowerProfile --power")
+(defpoll wifi             :interval "1s" "getPowerProfile --wifi")
+(defpoll bluetooth        :interval "1s" "getPowerProfile --bluetooth")
+(defpoll airplane         :interval "1s" "getPowerProfile --airplane")
+(defpoll volume-level     :interval "0.25s" :initial "100" "sh -c 'pactl get-sink-volume @DEFAULT_SINK@ | awk \"{print \\$5}\" | sed \"s/%//\"'")
+(defpoll brightness-level :interval "0.25s" :initial "100" "sh -c 'brightnessctl get | awk \"{print int((\\$1/$(brightnessctl max))*100)}\"'")
+(defpoll mute             :interval "1s" "pactl get-sink-mute @DEFAULT_SINK@")
+
+(defwidget sett []
+    (box :class "container-settings"
+         :orientation "v"
+         :space-evenly false
+         (box :class "close-btn"
+              :orientation "h"
+              (button :class "btn"
+                      :halign "mid"
+                      :onclick "eww close settings"
+                      ""))
+         (label :text "──────────────────────" :class "divisor")
+         (box :class "top-buttons"
+              :orientation "v"
+              (box :class "top"
+                   :orientation "h"
+                   :spacing 15
+                   (box :class "wifi"
+                        :orientation "h"
+                        (button :class "wifi-button"
+                                :onclick {wifi == "unblocked"? "rfkill block wlan": "rfkill unblock wlan"}
+                                {wifi == "unblocked"? "":"󰖪"})
+                        (button :class "wifi-opt"
+                                :onclick "env GDK_BACKEND=x11 | kitty -e nmtui"
+                                ""))
+                   (box :class "bluetooth"
+                        :orientation "h"
+                        (button :class "bluetooth-button"
+                                :onclick {bluetooth == "unblocked"? "rfkill block bluetooth":"rfkill unblock bluetooth"}
+                                {bluetooth == "unblocked"? "󰂯":"󰂲"})
+                        (button :class "bluetooth-opt"
+                                :onclick "env GDK_BACKEND | blueman-manager"
+                                "")))
+              (box :class "bottom"
+                   :orientation "h"
+                   :spacing 15
+                   (box :class "power-save"
+                        :orientation "h"
+                        (button :class "power-button"
+                                :onclick `sh -c '
+  case "$(eww get powerplan)" in
+    "") powerprofilesctl set balanced ;;
+    "") powerprofilesctl set power-saver ;;
+    "") powerprofilesctl set performance ;;
+    *) echo "Plan no reconocido" ;;
+  esac'`
+                                powerplan))
+                   (box :class "airplane-mode"
+                        :orientation "h"
+                        (button :class "airplane-button"
+                                :onclick {airplane == "off"? "rfkill block all":"rfkill unblock all"}
+                                {airplane == "off"? "󰀝 Off":"󰀞 On"}))))
+         (label :text "──────────────────────" :class "divisor")
+         (box :class "bottom-sliders"
+              :orientation "v"
+              (box :class "top-slider"
+                   (volum-slider))
+              (box :class "bottom-slider"
+                   (brightness-slider)))))
+
+(defwidget volum-slider []
+        (box
+                :orientation "h"
+                :spacing 10
+                :space-evenly false
+                :class "volum-slider-contentor"
+                (button
+                        :class "btn-left"
+                        :onclick {mute == "Mute: yes"? "amixer sset Master unmute":"amixer sset Master mute"}
+                        {mute == "Mute: yes"? "":""})
+                (scale
+                        :class "slider-v"
+                        :value {volume-level}
+                        :onchange "pactl set-sink-volume @DEFAULT_SINK@ {}%"
+                        :min 0
+                        :max 100
+                        :step 1)))
+
+(defwidget brightness-slider []
+        (box
+                :orientation "h"
+                :spacing 10
+                :space-evenly false
+                :class "brightness-slider-contentor"
+                (button
+                        :class "btn-left"
+                        "")
+                (scale
+                        :class "slider-b"
+                        :value {brightness-level}
+                        :onchange "brightnessctl set {}%"
+                        :min 1
+                        :max 100
+                        :step 1)))
+
+(defwindow settings
+    :monitor "eDP-1"
+    :geometry
+    (geometry
+        :x "0.4%"
+        :y "0.5%"
+        :anchor "top right"
+        :width "210px"
+        :height "300px")
+(sett)
+)
