@@ -1,0 +1,51 @@
+#!/bin/bash
+
+power=$(powerprofilesctl get)
+case $1 in
+	--power)
+		if [[ $power == "performance" ]]; then
+			echo ""
+		else
+			if [[ $power == "balanced" ]]; then
+				echo ""
+			else
+				echo ""
+			fi
+		fi
+		;;
+	--airplaneOn)
+		$(rfkill block all)
+		echo "on"
+		;;
+	--airplaneOff)
+		$(rfkill unblock all)
+		echo "off"
+		;;
+	--wifi)
+		if [[ $(rfkill --json | jq -r ".rfkilldevices[3].soft" 2>/dev/null) == "unblocked" ]]; then
+			wifiIcon="unblocked"
+			echo $wifiIcon
+		else
+			wifiIcon="blocked"
+			echo $wifiIcon
+		fi
+		;;
+	--bluetooth)
+		if [[ $(rfkill --json | jq -r ".rfkilldevices[2].soft" 2>/dev/null) == "unblocked" ]]; then
+			bluetoothIcon="unblocked"
+			echo $bluetoothIcon
+		else
+			bluetoothIcon="blocked"
+			echo $bluetoothIcon
+		fi
+		;;
+	--airplane)
+		if [[ $(rfkill --json | jq -r ".rfkilldevices[2].soft") == "unblocked" || $(rfkill --json | jq -r ".rfkilldevices[3].soft") == "unblocked" ]]; then
+			airplaneMode="off"
+			echo $airplaneMode
+		else
+			airplaneMode="on"
+			echo $airplaneMode
+		fi
+		;;
+esac
